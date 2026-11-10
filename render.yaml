@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: loves-me-loves-me-not
+    runtime: static
+    buildCommand: echo "sin build"
+    staticPublishPath: .
