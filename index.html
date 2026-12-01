@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loves me, loves me not</title>
 <style>
+  * {
+    -webkit-tap-highlight-color: transparent;  /* quita el destello azul al tocar */
+    -webkit-touch-callout: none;
+    -webkit-user-select: none; user-select: none;
+    outline: none;
+  }
   html, body { margin: 0; height: 100%; background: #05070f; }
   body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
   canvas {
@@ -262,7 +268,7 @@
     }
     if (phase === 'lie' && now - phaseT > 2000) {   // tras 2 s: se arrepiente
       text = 'LOVES ME'; textLoves = true;
-      phase = 'end'; phaseT = now; finalMsg = '(always love u)';
+      phase = 'end'; phaseT = now; finalMsg = '(always i love u)';
     }
     if (phase === 'end') {
       if (Math.random() < 0.18 && hearts.length < 40)
