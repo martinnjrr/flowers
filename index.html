@@ -333,7 +333,8 @@
   }
 
   // Click / toque: quita un pétalo; al terminar, otro toque reinicia la margarita
-  cv.addEventListener('pointerdown', () => { phase !== 'play' ? reset() : pluck(); });
+  cv.addEventListener('pointerdown', () => { if (phase === 'lie') return;   // bloqueado durante "meeentira"
+    phase !== 'play' ? reset() : pluck(); });
 
   reset();
   requestAnimationFrame(loop);
