@@ -32,6 +32,9 @@
     S:["01111","10000","10000","01110","00001","00001","11110"],
     M:["10001","11011","10101","10101","10001","10001","10001"],
     N:["10001","11001","10101","10011","10001","10001","10001"],
+    A:["01110","10001","10001","11111","10001","10001","10001"],
+    R:["11110","10001","10001","11110","10100","10010","10001"],
+    I:["01110","00100","00100","00100","00100","00100","01110"],
     T:["11111","00100","00100","00100","00100","00100","00100"]
   };
   const SMALL = {
@@ -253,9 +256,13 @@
   }
 
   function update(now, dt) {
-    if (phase === 'sad' && now - phaseT > 3000) {   // tras 3 s: se arrepiente
+    if (phase === 'sad' && now - phaseT > 3000) {   // tras 3 s: "meeentira"
+      text = 'MEEENTIRA'; textLoves = true;
+      phase = 'lie'; phaseT = now;
+    }
+    if (phase === 'lie' && now - phaseT > 2000) {   // tras 2 s: se arrepiente
       text = 'LOVES ME'; textLoves = true;
-      phase = 'end'; phaseT = now; finalMsg = '(always i love u)';
+      phase = 'end'; phaseT = now; finalMsg = '(always love u)';
     }
     if (phase === 'end') {
       if (Math.random() < 0.18 && hearts.length < 40)
